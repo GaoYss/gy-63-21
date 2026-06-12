@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Query
 
-from app.modules.points.models import PointAdjustRequest, PointRecord, RedeemRequest, RedeemResult, Reward
+from app.modules.points.models import PointAdjustRequest, PointRecord, PointRecordType, RedeemRequest, RedeemResult, Reward
 from app.modules.points.service import adjust_points, list_point_records, list_rewards, redeem_reward
 
 router = APIRouter()
@@ -12,8 +12,11 @@ def get_rewards() -> list[Reward]:
 
 
 @router.get("/records", response_model=list[PointRecord])
-def get_records(member_id: int | None = Query(default=None, gt=0)) -> list[PointRecord]:
-    return list_point_records(member_id)
+def get_records(
+    member_id: int | None = Query(default=None, gt=0),
+    type: PointRecordType | None = Query(default=None, description="积分记录类型：earn-消费, redeem-兑换, adjust-调整"),
+) -> list[PointRecord]:
+    return list_point_records(member_id, type)
 
 
 @router.post("/redeem", response_model=RedeemResult)

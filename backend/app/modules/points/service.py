@@ -3,17 +3,19 @@ from datetime import datetime
 from fastapi import HTTPException
 
 from app.core.store import store
-from app.modules.points.models import PointAdjustRequest, PointRecord, RedeemRequest, RedeemResult, Reward
+from app.modules.points.models import PointAdjustRequest, PointRecord, PointRecordType, RedeemRequest, RedeemResult, Reward
 
 
 def list_rewards() -> list[Reward]:
     return [Reward(**reward) for reward in store.rewards.values()]
 
 
-def list_point_records(member_id: int | None = None) -> list[PointRecord]:
+def list_point_records(member_id: int | None = None, type: PointRecordType | None = None) -> list[PointRecord]:
     records = store.point_records
     if member_id is not None:
         records = [record for record in records if record["member_id"] == member_id]
+    if type is not None:
+        records = [record for record in records if record["type"] == type.value]
     return [PointRecord(**record) for record in records]
 
 

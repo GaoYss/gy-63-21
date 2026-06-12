@@ -1,4 +1,12 @@
+from enum import Enum
+
 from pydantic import BaseModel, Field
+
+
+class PointRecordType(str, Enum):
+    earn = "earn"
+    redeem = "redeem"
+    adjust = "adjust"
 
 
 class RewardBase(BaseModel):
@@ -27,7 +35,7 @@ class PointRecord(BaseModel):
     id: int
     member_id: int
     change: int
-    type: str
+    type: PointRecordType
     note: str
     created_at: str
 
